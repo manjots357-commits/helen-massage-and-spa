@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helen Massage & Spa | 5.0★ Holistic Wellness Sanctuary in Manchester (M4)</title>
+  <meta name="description" content="Step into stillness at Helen Massage and Spa, 18 Addington St, Manchester M4 5GD. Bespoke deep tissue, hot stone, Thai herbal compress, and holistic aromatherapy rituals." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Cormorant Garamond', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DYNAMIC ATMOSPHERE & AURA DESIGN TOKENS
+       ========================================================================== */
+    :root,
+    [data-theme="bioluminescent"] {
+      --bg-deep: #040811;
+      --bg-surface: rgba(10, 20, 36, 0.58);
+      --bg-surface-elevated: rgba(14, 28, 50, 0.72);
+      --accent-primary: #00E5FF;
+      --accent-primary-rgb: 0, 229, 255;
+      --accent-secondary: #8A64FF;
+      --accent-secondary-rgb: 138, 100, 255;
+      --accent-tertiary: #73FBD3;
+      --text-main: #F2F9FF;
+      --text-muted: #94ADC7;
+      --border-glass: rgba(0, 229, 255, 0.18);
+      --border-glass-strong: rgba(0, 229, 255, 0.45);
+      --glow-shadow: 0 20px 50px -12px rgba(0, 229, 255, 0.18);
+    }
+
+    [data-theme="amber"] {
+      --bg-deep: #110906;
+      --bg-surface: rgba(32, 18, 12, 0.62);
+      --bg-surface-elevated: rgba(46, 26, 17, 0.78);
+      --accent-primary: #FFB74D;
+      --accent-primary-rgb: 255, 183, 77;
+      --accent-secondary: #EA580C;
+      --accent-secondary-rgb: 234, 88, 12;
+      --accent-tertiary: #FDE68A;
+      --text-main: #FFF8F1;
+      --text-muted: #C7AA93;
+      --border-glass: rgba(255, 183, 77, 0.2);
+      --border-glass-strong: rgba(255, 183, 77, 0.48);
+      --glow-shadow: 0 20px 50px -12px rgba(255, 183, 77, 0.2);
+    }
+
+    [data-theme="emerald"] {
+      --bg-deep: #04100C;
+      --bg-surface: rgba(9, 29, 22, 0.60);
+      --bg-surface-elevated: rgba(14, 42, 32, 0.76);
+      --accent-primary: #34D399;
+      --accent-primary-rgb: 52, 211, 153;
+      --accent-secondary: #F3E5AB;
+      --accent-secondary-rgb: 243, 229, 171;
+      --accent-tertiary: #6EE7B7;
+      --text-main: #F2FBF7;
+      --text-muted: #96B8AA;
+      --border-glass: rgba(52, 211, 153, 0.2);
+      --border-glass-strong: rgba(52, 211, 153, 0.48);
+      --glow-shadow: 0 20px 50px -12px rgba(52, 211, 153, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.4s ease;
+    }
+
+    button, a, input, select {
+      touch-action: manipulation;
+    }
+
+    /* Fullscreen Interactive Water Canvas (GPU Promoted) */
+    #zen-water-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    /* Spatial Frosted Glass Components - Optimized for Mobile & Desktop GPU */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--glow-shadow);
+      transition: border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .glass-panel-elevated {
+      background: var(--bg-surface-elevated);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass-strong);
+      box-shadow: var(--glow-shadow);
+      transition: border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    /* Mobile Performance Boost: Disable expensive multi-layer backdrop blurs while scrolling on phones */
+    @media (max-width: 768px) {
+      .glass-panel {
+        background: rgba(10, 18, 32, 0.88);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.5);
+      }
+      [data-theme="amber"] .glass-panel {
+        background: rgba(28, 16, 11, 0.90);
+      }
+      [data-theme="emerald"] .glass-panel {
+        background: rgba(8, 25, 19, 0.90);
+      }
+      .glass-panel-elevated {
+        background: rgba(14, 26, 46, 0.93);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+      }
+      [data-theme="amber"] .glass-panel-elevated {
+        background: rgba(40, 22, 15, 0.94);
+      }
+      [data-theme="emerald"] .glass-panel-elevated {
+        background: rgba(12, 36, 28, 0.94);
+      }
+    }
+
+    .glass-card-hover:hover {
+      border-color: var(--border-glass-strong);
+      transform: translateY(-3px);
+    }
+
+    /* Dynamic Accent Utilities */
+    .text-accent {
+      color: var(--accent-primary);
+      transition: color 0.5s ease;
+    }
+    .text-accent-secondary {
+      color: var(--accent-secondary);
+      transition: color 0.5s ease;
+    }
+    .text-muted-theme {
+      color: var(--text-muted);
+      transition: color 0.5s ease;
+    }
+    .bg-accent-glow {
+      background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.22), rgba(var(--accent-secondary-rgb), 0.18));
+      border: 1px solid rgba(var(--accent-primary-rgb), 0.45);
+    }
+    .btn-sanctuary {
+      background: linear-gradient(135deg, rgba(var(--accent-primary-rgb), 0.92), rgba(var(--accent-secondary-rgb), 0.85));
+      color: #040811;
+      font-weight: 600;
+      box-shadow: 0 10px 30px -6px rgba(var(--accent-primary-rgb), 0.45);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-sanctuary:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 38px -6px rgba(var(--accent-primary-rgb), 0.65);
+      filter: brightness(1.08);
+    }
+    .btn-sanctuary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* Zero-Repaint Gradient Heading */
+    .kinetic-heading {
+      background: linear-gradient(
+        120deg,
+        var(--text-main) 10%,
+        var(--accent-primary) 55%,
+        var(--accent-secondary) 90%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Interactive Body SVG Hotspots */
+    .body-zone-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+    .body-zone-aura {
+      fill: rgba(var(--accent-primary-rgb), 0.08);
+      stroke: rgba(var(--accent-primary-rgb), 0.35);
+      stroke-width: 1.5;
+      transition: fill 0.3s ease, stroke 0.3s ease;
+    }
+    .body-zone-group:hover .body-zone-aura {
+      fill: rgba(var(--accent-primary-rgb), 0.24);
+      stroke: var(--accent-primary);
+      stroke-width: 2.2;
+    }
+    .body-zone-group.active .body-zone-aura {
+      fill: rgba(var(--accent-primary-rgb), 0.34);
+      stroke: var(--accent-primary);
+      stroke-width: 2.5;
+    }
+    .body-zone-node {
+      fill: var(--accent-primary);
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .body-zone-group.active .body-zone-node {
+      animation: nodePulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.75; }
+    }
+
+    /* 3D Perspective Tilt Cards (Desktop Hover Only) */
+    @media (hover: hover) and (pointer: fine) {
+      .tilt-card {
+        transform-style: preserve-3d;
+        perspective: 1000px;
+        transition: transform 0.18s ease-out, border-color 0.3s ease;
+      }
+      .tilt-card-content {
+        transform: translateZ(20px);
+      }
+    }
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(var(--accent-primary-rgb), 0.20), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Sound Wave Equalizer Animation */
+    .sound-wave-bar {
+      width: 2.5px;
+      background-color: var(--accent-primary);
+      border-radius: 99px;
+      transition: height 0.25s ease, background-color 0.4s ease;
+    }
+    .sound-active .sound-wave-bar:nth-child(1) { animation: eqBar 1s ease-in-out infinite 0.1s; }
+    .sound-active .sound-wave-bar:nth-child(2) { animation: eqBar 0.8s ease-in-out infinite 0.25s; }
+    .sound-active .sound-wave-bar:nth-child(3) { animation: eqBar 1.1s ease-in-out infinite 0.4s; }
+    .sound-active .sound-wave-bar:nth-child(4) { animation: eqBar 0.9s ease-in-out infinite 0.15s; }
+
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-primary-rgb), 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--accent-primary-rgb), 0.55);
+    }
+
+    /* Auto-fill Highlight Flash */
+    @keyframes fieldHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(var(--accent-primary-rgb), 0.85); border-color: var(--accent-primary); }
+      70% { box-shadow: 0 0 0 14px rgba(var(--accent-primary-rgb), 0); border-color: var(--accent-primary); }
+      100% { box-shadow: 0 0 0 0 rgba(var(--accent-primary-rgb), 0); }
+    }
+    .flash-highlight {
+      animation: fieldHighlight 1.4s ease-out;
+    }
+  </style>
+</head>
+<body data-theme="bioluminescent" class="antialiased selection:bg-cyan-400/30 selection:text-white">
+
+  <!-- ==========================================================================
+       1. LIVING BIOLUMINESCENT ZEN WATER & LOTUS RIPPLE CANVAS
+       ========================================================================== -->
+  <canvas id="zen-water-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Top Radial Aura Overlay -->
+  <div class="fixed inset-0 pointer-events-none z-[1]" style="background: radial-gradient(circle at 50% 0%, rgba(var(--accent-primary-rgb), 0.11), transparent 65%);"></div>
+
+  <!-- ==========================================================================
+       2. FLOATING SPATIAL GLASS NAVBAR & LIVE ATMOSPHERE SWITCHER
+       ========================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-2xl px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand Identity -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none" data-chime="528">
+        <div class="w-10 h-10 rounded-xl bg-accent-glow flex items-center justify-center relative overflow-hidden">
+          <i data-lucide="flower-2" class="w-5 h-5 text-accent transition-transform duration-500 group-hover:rotate-45"></i>
+        </div>
+        <div>
+          <span class="font-display text-sm sm:text-base tracking-[0.18em] font-semibold block leading-tight">HELEN MASSAGE &amp; SPA</span>
+          <span class="text-[11px] text-muted-theme tracking-widest uppercase block">Manchester Sanctuary • M4 5GD</span>
+        </div>
+      </a>
+
+      <!-- Center: Live Atmosphere & Aura Switcher -->
+      <div class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between sm:justify-center gap-1.5 bg-black/30 p-1.5 rounded-xl border border-white/10">
+        <span class="text-[10px] uppercase tracking-widest text-muted-theme px-2 hidden xl:inline-block">Aura:</span>
+        
+        <button type="button" onclick="setAtmosphere('bioluminescent')" id="theme-btn-bioluminescent"
+          class="aura-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white/15 text-white shadow-sm border border-cyan-400/40"
+          title="Deep Obsidian, Electric Cyan & Soft Violet">
+          <span class="w-2 h-2 rounded-full bg-[#00E5FF] shadow-[0_0_8px_#00E5FF]"></span>
+          <span class="truncate">Bioluminescent</span>
+        </button>
+
+        <button type="button" onclick="setAtmosphere('amber')" id="theme-btn-amber"
+          class="aura-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-white/70 hover:text-white transition-all border border-transparent"
+          title="Warm Espresso, Liquid Gold & Terracotta">
+          <span class="w-2 h-2 rounded-full bg-[#FFB74D] shadow-[0_0_8px_#FFB74D]"></span>
+          <span class="truncate">Candlelit Amber</span>
+        </button>
+
+        <button type="button" onclick="setAtmosphere('emerald')" id="theme-btn-emerald"
+          class="aura-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-white/70 hover:text-white transition-all border border-transparent"
+          title="Deep Forest Green, Jade Mist & Champagne">
+          <span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+          <span class="truncate">Emerald Zen</span>
+        </button>
+      </div>
+
+      <!-- Right: Procedural Zen Soundscape Toggle & Reserve CTA -->
+      <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3">
+        <button type="button" id="sound-toggle-btn" onclick="toggleZenSound()"
+          class="glass-panel px-3 py-2 rounded-xl flex items-center gap-2 text-xs font-medium hover:border-white/40 transition-all"
+          aria-pressed="false">
+          <div id="sound-wave-indicator" class="flex items-end gap-[2px] h-3.5">
+            <span class="sound-wave-bar h-1.5"></span>
+            <span class="sound-wave-bar h-2.5"></span>
+            <span class="sound-wave-bar h-1"></span>
+            <span class="sound-wave-bar h-2"></span>
+          </div>
+          <span id="sound-status-label" class="hidden md:inline">🔊 Sensory Sound: OFF</span>
+          <span id="sound-status-label-mobile" class="md:hidden">Sound: OFF</span>
+        </button>
+
+        <a href="#booking-concierge" data-chime="639"
+          class="btn-sanctuary px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide flex items-center gap-1.5">
+          <span>Reserve Sanctuary</span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 pt-32 sm:pt-36 pb-20">
+
+    <!-- ========================================================================
+         3. HERO SECTION WITH "HOLD TO BREATHE (4s)" SOMATIC INTERACTION
+         ======================================================================== -->
+    <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-10 pb-16 sm:pb-24">
+      <div class="max-w-4xl mx-auto text-center">
+
+        <!-- 5.0-Star Trust Badge -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full glass-panel mb-7 text-xs sm:text-sm">
+          <span class="flex items-center text-amber-400 font-semibold tracking-wider">
+            ★ ★ ★ ★ ★ <span class="ml-1.5 text-white">5.0 Rated on Google</span>
+          </span>
+          <span class="text-white/30">•</span>
+          <span class="text-muted-theme">Holistic Massage &amp; Spa in Manchester (M4)</span>
+        </div>
+
+        <!-- Kinetic Luxury Typography -->
+        <h1 class="font-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.15rem] font-semibold tracking-[0.06em] leading-[1.12] uppercase mb-6 kinetic-heading">
+          Step Into Stillness — Manchester’s Private Wellness Sanctuary
+        </h1>
+
+        <p class="text-base sm:text-lg md:text-xl text-muted-theme max-w-2xl mx-auto font-light leading-relaxed mb-10">
+          Tucked away at <span class="text-white font-medium">18 Addington Street (M4 5GD)</span>, Helen Massage &amp; Spa blends ancient Eastern meridian wisdom, heated volcanic basalt stones, and bespoke myofascial release inside a tranquil bioluminescent oasis.
+        </p>
+
+        <!-- Interactive CTA Row: Hold to Breathe (4s) + Explore Treatments -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-6">
+          
+          <!-- Hold to Breathe (4s) Somatic Micro-Interaction -->
+          <div class="relative flex flex-col items-center">
+            <button type="button" id="breathe-btn"
+              class="relative group glass-panel-elevated px-7 py-4 rounded-2xl flex items-center gap-4 text-left select-none overflow-hidden focus:outline-none"
+              aria-label="Hold for 4 seconds to take a guided sanctuary breath">
+              <!-- Radial SVG Progress Ring -->
+              <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                <svg class="w-11 h-11 -rotate-90 transform" viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5"></circle>
+                  <circle id="breathe-ring" cx="22" cy="22" r="18" fill="none" stroke="var(--accent-primary)"
+                    stroke-width="3" stroke-linecap="round"
+                    stroke-dasharray="113.1" stroke-dashoffset="113.1"
+                    class="transition-all duration-75"></circle>
+                </svg>
+                <i data-lucide="wind" id="breathe-icon" class="w-4 h-4 text-accent absolute transition-transform duration-500"></i>
+              </div>
+
+              <div>
+                <span id="breathe-title" class="block text-sm sm:text-base font-semibold tracking-wide text-white">
+                  Hold to Breathe (4s)
+                </span>
+                <span id="breathe-subtitle" class="block text-xs text-muted-theme">
+                  Press &amp; hold to ripple the water &amp; release tension
+                </span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Direct Explore Treatments CTA -->
+          <a href="#tension-map" data-chime="528"
+            class="btn-sanctuary px-8 py-4 rounded-2xl text-sm sm:text-base flex items-center gap-3 w-full sm:w-auto justify-center">
+            <span>Diagnose Body Tension</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+
+          <a href="#ritual-menu" data-chime="432"
+            class="glass-panel px-6 py-4 rounded-2xl text-sm sm:text-base text-white/90 hover:text-white flex items-center gap-2 w-full sm:w-auto justify-center">
+            <span>Full Ritual Menu</span>
+            <i data-lucide="compass" class="w-4 h-4 text-accent"></i>
+          </a>
+        </div>
+
+        <!-- Subtle Interactive Water Hint -->
+        <div class="mt-12 inline-flex items-center gap-2 text-xs text-muted-theme opacity-80">
+          <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+          <span>Move your cursor or touch anywhere to ripple the bioluminescent lotus pool</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. SHOWSTOPPER: INTERACTIVE "BODY TENSION & RELIEF MAP"
+         ======================================================================== -->
+    <section id="tension-map" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-accent font-semibold block mb-2">Interactive Somatic Diagnostic</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-wide uppercase mb-4">
+          Body Tension &amp; Relief Map
+        </h2>
+        <p class="text-sm sm:text-base text-muted-theme">
+          Select the anatomical zone where you carry stress or muscle fatigue. Our interactive sanctuary map will illuminate the target meridians and configure your bespoke treatment ritual.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- LEFT COLUMN (5 Cols): Interactive Anatomical Silhouette & Zone Pills -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-widest text-muted-theme flex items-center gap-1.5">
+              <i data-lucide="scan-line" class="w-4 h-4 text-accent"></i>
+              Meridian Scan Active
+            </span>
+            <span id="active-zone-code" class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/10 text-accent">
+              ZONE 01 • CERVICAL
+            </span>
+          </div>
+
+          <!-- Interactive Minimalist Anatomical Body Diagram (SVG) -->
+          <div class="relative my-auto py-2 flex items-center justify-center">
+            <svg id="anatomical-svg" viewBox="0 0 320 480" class="w-full max-w-[270px] h-auto select-none" aria-label="Interactive Body Tension Map">
+              <defs>
+                <radialGradient id="bodyGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Ambient Meridian Axis Lines -->
+              <line x1="160" y1="20" x2="160" y2="460" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6" stroke-width="1" />
+              <circle cx="160" cy="240" r="135" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              <circle cx="160" cy="240" r="95" fill="none" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 5" stroke-width="1" />
+
+              <!-- Base Human Silhouette Outline -->
+              <path d="M160,34 C178,34 190,48 190,68 C190,85 180,98 174,106 L218,122 C234,128 244,144 246,168 L252,256 C253,268 242,272 236,262 L224,178 L210,178 L214,268 L206,432 C205,445 190,448 186,434 L172,288 L148,288 L134,434 C130,448 115,445 114,432 L106,268 L110,178 L96,178 L84,262 C78,272 67,268 68,256 L74,168 C76,144 86,128 102,122 L146,106 C140,98 130,85 130,68 C130,48 142,34 160,34 Z"
+                fill="rgba(255,255,255,0.03)"
+                stroke="rgba(255,255,255,0.22)"
+                stroke-width="1.5" />
+
+              <!-- ZONE 3: Full Body Exhaustion (Outer Meridian Halo Ring) -->
+              <g id="svg-zone-fullbody" class="body-zone-group" onclick="selectTensionZone('fullbody')">
+                <ellipse cx="160" cy="242" rx="112" ry="198" class="body-zone-aura" stroke-dasharray="8 6" />
+                <circle cx="76" cy="215" r="5" class="body-zone-node" />
+                <circle cx="244" cy="215" r="5" class="body-zone-node" />
+              </g>
+
+              <!-- ZONE 1: Head, Neck & Tech-Strain -->
+              <g id="svg-zone-head" class="body-zone-group active" onclick="selectTensionZone('head')">
+                <path d="M126,65 C126,42 140,28 160,28 C180,28 194,42 194,65 C194,84 182,102 198,112 L222,124 C216,140 192,146 160,146 C128,146 104,140 98,124 L122,112 C138,102 126,84 126,65 Z"
+                  class="body-zone-aura" />
+                <circle cx="160" cy="58" r="5.5" class="body-zone-node" />
+                <circle cx="160" cy="112" r="6" class="body-zone-node" />
+                <circle cx="130" cy="124" r="4.5" class="body-zone-node" />
+                <circle cx="190" cy="124" r="4.5" class="body-zone-node" />
+              </g>
+
+              <!-- ZONE 2: Upper & Lower Back Knots -->
+              <g id="svg-zone-back" class="body-zone-group" onclick="selectTensionZone('back')">
+                <rect x="114" y="148" width="92" height="128" rx="28" class="body-zone-aura" />
+                <circle cx="142" cy="178" r="5.5" class="body-zone-node" />
+                <circle cx="178" cy="178" r="5.5" class="body-zone-node" />
+                <circle cx="160" cy="212" r="6.5" class="body-zone-node" />
+                <circle cx="145" cy="248" r="5" class="body-zone-node" />
+                <circle cx="175" cy="248" r="5" class="body-zone-node" />
+              </g>
+
+              <!-- ZONE 4: Tired Legs & Reflexology -->
+              <g id="svg-zone-legs" class="body-zone-group" onclick="selectTensionZone('legs')">
+                <path d="M110,292 L210,292 L206,442 C206,452 184,452 180,440 L166,315 L154,315 L140,440 C136,452 114,452 114,442 Z"
+                  class="body-zone-aura" />
+                <circle cx="132" cy="355" r="5" class="body-zone-node" />
+                <circle cx="188" cy="355" r="5" class="body-zone-node" />
+                <circle cx="126" cy="428" r="6" class="body-zone-node" />
+                <circle cx="194" cy="428" r="6" class="body-zone-node" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Interactive Zone Selector Pills (Accessible & Touch-Friendly) -->
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button type="button" onclick="selectTensionZone('head')" id="pill-zone-head"
+              class="zone-pill text-left p-3 rounded-xl border transition-all bg-accent-glow border-cyan-400/50">
+              <span class="text-[11px] uppercase tracking-wider text-accent block font-semibold">01 • Cranial &amp; Cervical</span>
+              <span class="text-xs sm:text-sm font-medium text-white block mt-0.5">Head, Neck &amp; Tech-Strain</span>
+            </button>
+
+            <button type="button" onclick="selectTensionZone('back')" id="pill-zone-back"
+              class="zone-pill text-left p-3 rounded-xl border border-white/10 bg-black/25 hover:border-white/30 transition-all">
+              <span class="text-[11px] uppercase tracking-wider text-muted-theme block font-semibold">02 • Thoracic &amp; Lumbar</span>
+              <span class="text-xs sm:text-sm font-medium text-white block mt-0.5">Upper &amp; Lower Back Knots</span>
+            </button>
+
+            <button type="button" onclick="selectTensionZone('fullbody')" id="pill-zone-fullbody"
+              class="zone-pill text-left p-3 rounded-xl border border-white/10 bg-black/25 hover:border-white/30 transition-all">
+              <span class="text-[11px] uppercase tracking-wider text-muted-theme block font-semibold">03 • Systemic Nervous</span>
+              <span class="text-xs sm:text-sm font-medium text-white block mt-0.5">Full Body Exhaustion</span>
+            </button>
+
+            <button type="button" onclick="selectTensionZone('legs')" id="pill-zone-legs"
+              class="zone-pill text-left p-3 rounded-xl border border-white/10 bg-black/25 hover:border-white/30 transition-all">
+              <span class="text-[11px] uppercase tracking-wider text-muted-theme block font-semibold">04 • Plantar &amp; Lower</span>
+              <span class="text-xs sm:text-sm font-medium text-white block mt-0.5">Tired Legs &amp; Reflexology</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (7 Cols): Dynamic Relief Prescription Card -->
+        <div class="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          
+          <!-- Top Prescription Header -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-white/10">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-accent font-semibold block">Recommended Sanctuary Prescription</span>
+                <h3 id="diag-zone-title" class="font-serif italic text-xl sm:text-2xl text-white/90 mt-1">
+                  Targeting: Head, Neck &amp; Tech-Strain
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 bg-black/35 px-4 py-2 rounded-2xl border border-white/15">
+                <i data-lucide="clock" class="w-4 h-4 text-accent"></i>
+                <span id="diag-duration" class="text-sm font-medium text-white">45 mins</span>
+                <span class="text-white/30">•</span>
+                <span id="diag-price" class="text-lg font-display font-bold text-accent">£40</span>
+              </div>
+            </div>
+
+            <!-- Recommended Ritual Title & Description -->
+            <div class="my-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs text-accent mb-3">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="diag-tag">Targeted Acupressure &amp; Cranial De-Stress</span>
+              </div>
+              <h4 id="diag-treatment-name" class="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-wide leading-tight">
+                Express Neck, Shoulder &amp; Scalp De-Stress
+              </h4>
+              <p id="diag-description" class="text-sm sm:text-base text-muted-theme mt-3 leading-relaxed">
+                Designed for professionals experiencing posture fatigue, tension headaches, and cervical stiffness. Releases suboccipital trigger points, levator scapulae knots, and cranial fascia with warm organic rosemary and peppermint oil.
+              </p>
+            </div>
+
+            <!-- Anatomical Relief Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6" id="diag-highlights">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Interactive Pressure Level Indicator & Customizer -->
+            <div class="bg-black/30 rounded-2xl p-4 sm:p-5 border border-white/10 my-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs uppercase tracking-widest text-muted-theme font-semibold flex items-center gap-1.5">
+                  <i data-lucide="gauge" class="w-4 h-4 text-accent"></i>
+                  Therapeutic Pressure Intensity
+                </span>
+                <span id="diag-pressure-badge" class="text-xs text-accent font-medium">
+                  Recommended: Medium to Firm
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="setDiagnosticPressure('Gentle')" id="pressure-btn-Gentle"
+                  class="pressure-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-white/70 hover:text-white transition-all flex flex-col items-center gap-1">
+                  <span>Gentle</span>
+                  <span class="text-[10px] text-muted-theme">Soothing &amp; Lymphatic</span>
+                </button>
+                <button type="button" onclick="setDiagnosticPressure('Medium')" id="pressure-btn-Medium"
+                  class="pressure-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-cyan-400/50 bg-accent-glow text-white transition-all flex flex-col items-center gap-1">
+                  <span>Medium</span>
+                  <span class="text-[10px] text-accent">Balanced Tension Melt</span>
+                </button>
+                <button type="button" onclick="setDiagnosticPressure('Firm')" id="pressure-btn-Firm"
+                  class="pressure-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-white/70 hover:text-white transition-all flex flex-col items-center gap-1">
+                  <span>Firm</span>
+                  <span class="text-[10px] text-muted-theme">Deep Trigger Release</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1-Click Auto-Fill Action Bar -->
+          <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 text-xs text-muted-theme">
+              <i data-lucide="shield-check" class="w-5 h-5 text-accent shrink-0"></i>
+              <span>Includes complimentary herbal tea consultation &amp; heated therapy couch</span>
+            </div>
+
+            <button type="button" onclick="bookCurrentDiagnostic()"
+              class="btn-sanctuary w-full sm:w-auto px-7 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5 shrink-0">
+              <span>Book This Relief Session</span>
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. FULL RITUAL MENU (FROSTED SPATIAL GLASS BENTO GRID)
+         ======================================================================== -->
+    <section id="ritual-menu" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-accent font-semibold block mb-2">Curated Holistic Therapies</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-wide uppercase">
+            Sanctuary Ritual Menu
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-muted-theme max-w-md">
+          Transparent Manchester sanctuary pricing with zero hidden fees. Every session is tailored to your preferred pressure and aromatherapy blend.
+        </p>
+      </div>
+
+      <!-- Bento Grid of 6 Signature Rituals -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Express Neck, Shoulder & Scalp De-Stress -->
+        <article class="glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-accent flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 45 Mins
+              </span>
+              <span class="font-display text-2xl font-bold text-white">£40</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">
+              Express Neck, Shoulder &amp; Scalp De-Stress
+            </h3>
+            <p class="text-sm text-muted-theme leading-relaxed mb-5">
+              Focused cranial-cervical decompression melting away desk posture strain, trapezius tightness, and ocular fatigue.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs text-muted-theme py-3 border-t border-white/10 mb-4">
+              <span>Pressure: <strong class="text-white">Medium / Firm</strong></span>
+              <span>Zone: <strong class="text-accent">Head &amp; Neck</strong></span>
+            </div>
+            <button type="button"
+              onclick="prefillBooking('Express Neck, Shoulder & Scalp De-Stress (45 mins • £40)', 'Head, Neck & Tech-Strain', 'Medium')"
+              class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-white/15">
+              <span>Select Ritual</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Intensive Deep Tissue & Cupping Therapy -->
+        <article class="glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-accent flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 60 Mins
+              </span>
+              <span class="font-display text-2xl font-bold text-white">£55</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">
+              Intensive Deep Tissue &amp; Cupping Therapy
+            </h3>
+            <p class="text-sm text-muted-theme leading-relaxed mb-5">
+              Slow, structural myofascial strokes paired with traditional vacuum cupping to lift deep lumbar adhesions and athletic muscle knots.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs text-muted-theme py-3 border-t border-white/10 mb-4">
+              <span>Pressure: <strong class="text-white">Firm / Deep</strong></span>
+              <span>Zone: <strong class="text-accent">Upper &amp; Lower Back</strong></span>
+            </div>
+            <button type="button"
+              onclick="prefillBooking('Intensive Deep Tissue & Cupping Therapy (60 mins • £55)', 'Upper & Lower Back Knots', 'Firm')"
+              class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-white/15">
+              <span>Select Ritual</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Signature Aromatherapy & Hot Stone Ritual (Featured) -->
+        <article class="glass-panel-elevated glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-3.5 py-1 bg-accent-glow text-[10px] uppercase tracking-widest font-semibold text-white rounded-bl-xl">
+            Most Requested
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5 mt-2">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-accent flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 90 Mins
+              </span>
+              <span class="font-display text-2xl font-bold text-accent">£75</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">
+              Signature Aromatherapy &amp; Hot Stone Ritual
+            </h3>
+            <p class="text-sm text-muted-theme leading-relaxed mb-5">
+              Full-body sensory immersion combining smooth volcanic basalt stones heated to 52°C with bespoke organic essential oils to reset the nervous system.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs text-muted-theme py-3 border-t border-white/10 mb-4">
+              <span>Pressure: <strong class="text-white">Gentle / Medium</strong></span>
+              <span>Zone: <strong class="text-accent">Full Body Sanctuary</strong></span>
+            </div>
+            <button type="button"
+              onclick="prefillBooking('Signature Aromatherapy & Hot Stone Ritual (90 mins • £75)', 'Full Body Exhaustion', 'Medium')"
+              class="btn-sanctuary w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+              <span>Select Signature Ritual</span>
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 4: Thai Foot & Herbal Compress Revival -->
+        <article class="glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-accent flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 45 Mins
+              </span>
+              <span class="font-display text-2xl font-bold text-white">£42</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">
+              Thai Foot &amp; Herbal Compress Revival
+            </h3>
+            <p class="text-sm text-muted-theme leading-relaxed mb-5">
+              Ancient plantar reflexology and calf lymphatic drainage using steamed pouches of lemongrass, turmeric, and kaffir lime.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs text-muted-theme py-3 border-t border-white/10 mb-4">
+              <span>Pressure: <strong class="text-white">Medium</strong></span>
+              <span>Zone: <strong class="text-accent">Legs &amp; Reflexology</strong></span>
+            </div>
+            <button type="button"
+              onclick="prefillBooking('Thai Foot & Herbal Compress Revival (45 mins • £42)', 'Tired Legs & Reflexology', 'Medium')"
+              class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-white/15">
+              <span>Select Ritual</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 5: Traditional Thai Acupressure & Assisted Stretch -->
+        <article class="glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-accent flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 60 Mins
+              </span>
+              <span class="font-display text-2xl font-bold text-white">£50</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">
+              Royal Thai Meridian &amp; Assisted Stretch
+            </h3>
+            <p class="text-sm text-muted-theme leading-relaxed mb-5">
+              Rhythmic palm and thumb pressure along Sen energy lines paired with guided yogic stretching to restore joint mobility and vitality.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs text-muted-theme py-3 border-t border-white/10 mb-4">
+              <span>Pressure: <strong class="text-white">Medium / Firm</strong></span>
+              <span>Zone: <strong class="text-accent">Full Body Mobility</strong></span>
+            </div>
+            <button type="button"
+              onclick="prefillBooking('Royal Thai Meridian & Assisted Stretch (60 mins • £50)', 'Upper & Lower Back Knots', 'Firm')"
+              class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-white/15">
+              <span>Select Ritual</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 6: Bespoke Holistic Sanctuary Combination -->
+        <article class="glass-panel glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-accent flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> 120 Mins
+              </span>
+              <span class="font-display text-2xl font-bold text-white">£95</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">
+              The Complete Sanctuary Immersion
+            </h3>
+            <p class="text-sm text-muted-theme leading-relaxed mb-5">
+              Two uninterrupted hours combining deep tissue back release, warm volcanic stones, plantar foot reflexology, and soothing scalp therapy.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs text-muted-theme py-3 border-t border-white/10 mb-4">
+              <span>Pressure: <strong class="text-white">Bespoke Custom</strong></span>
+              <span>Zone: <strong class="text-accent">Head-to-Toe Renewal</strong></span>
+            </div>
+            <button type="button"
+              onclick="prefillBooking('The Complete Sanctuary Immersion (120 mins • £95)', 'Full Body Exhaustion', 'Medium')"
+              class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 border border-white/15">
+              <span>Select Ritual</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-accent"></i>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. SANCTUARY AMBIENCE & EXPERIENCE GALLERY (6 INTERACTIVE 3D TILT CARDS)
+         ======================================================================== -->
+    <section id="ambience-gallery" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-accent font-semibold block mb-2">Sensory Architecture</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-wide uppercase mb-4">
+          Sanctuary Ambience &amp; Elements
+        </h2>
+        <p class="text-sm sm:text-base text-muted-theme">
+          Hover or touch any sensory element below to experience the tactile elements curated inside our Manchester M4 sanctuary.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Tilt Card 1 -->
+        <div class="tilt-card glass-panel rounded-3xl overflow-hidden relative group h-80 flex flex-col justify-end p-6">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=75"
+            loading="lazy" decoding="async"
+            onerror="this.src='https://placehold.co/600x450/0b192c/00e5ff?text=Warm+Basalt+Stones'"
+            alt="Warm Volcanic Basalt Stones"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 tilt-card-content">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-black/60 text-accent border border-white/15 mb-2">
+              52°C Thermal Therapy
+            </span>
+            <h3 class="font-display text-xl font-semibold text-white">Warm Basalt Stones</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              Hand-selected volcanic river stones retain soothing radiant heat to melt deep paraspinal tension.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tilt Card 2 -->
+        <div class="tilt-card glass-panel rounded-3xl overflow-hidden relative group h-80 flex flex-col justify-end p-6">
+          <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=75"
+            loading="lazy" decoding="async"
+            onerror="this.src='https://placehold.co/600x450/0b192c/00e5ff?text=Organic+Essential+Oils'"
+            alt="Organic Essential Oils"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 tilt-card-content">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-black/60 text-accent border border-white/15 mb-2">
+              Cold-Pressed Botanicals
+            </span>
+            <h3 class="font-display text-xl font-semibold text-white">Organic Essential Oils</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              Custom-blended French lavender, sweet almond, ylang-ylang, and invigorating eucalyptus apothecary oils.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tilt Card 3 -->
+        <div class="tilt-card glass-panel rounded-3xl overflow-hidden relative group h-80 flex flex-col justify-end p-6">
+          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=600&q=75"
+            loading="lazy" decoding="async"
+            onerror="this.src='https://placehold.co/600x450/0b192c/00e5ff?text=Thai+Herbal+Compresses'"
+            alt="Steamed Thai Herbal Compresses"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 tilt-card-content">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-black/60 text-accent border border-white/15 mb-2">
+              Aromatic Steam Poultice
+            </span>
+            <h3 class="font-display text-xl font-semibold text-white">Thai Herbal Compresses</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              Steamed artisan bundles of lemongrass, ginger root, and camphor pressed along fatigued joints.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tilt Card 4 -->
+        <div class="tilt-card glass-panel rounded-3xl overflow-hidden relative group h-80 flex flex-col justify-end p-6">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=75"
+            loading="lazy" decoding="async"
+            onerror="this.src='https://placehold.co/600x450/0b192c/00e5ff?text=Candlelit+Sanctuary+Suites'"
+            alt="Private Candlelit Sanctuary Suites"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 tilt-card-content">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-black/60 text-accent border border-white/15 mb-2">
+              Acoustic Stillness • M4
+            </span>
+            <h3 class="font-display text-xl font-semibold text-white">Heated Sanctuary Suites</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              Whisper-quiet private rooms with plush heated treatment couches, fresh linens, and ambient soundscapes.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tilt Card 5 -->
+        <div class="tilt-card glass-panel rounded-3xl overflow-hidden relative group h-80 flex flex-col justify-end p-6">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=75"
+            loading="lazy" decoding="async"
+            onerror="this.src='https://placehold.co/600x450/0b192c/00e5ff?text=Myofascial+Cupping'"
+            alt="Myofascial Decompression & Acupressure"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 tilt-card-content">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-black/60 text-accent border border-white/15 mb-2">
+              Circulation &amp; Recovery
+            </span>
+            <h3 class="font-display text-xl font-semibold text-white">Artisan Cupping Therapy</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              Gentle negative-pressure cupping stimulates fresh oxygenated blood flow to stubborn upper-back knots.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tilt Card 6 -->
+        <div class="tilt-card glass-panel rounded-3xl overflow-hidden relative group h-80 flex flex-col justify-end p-6">
+          <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=75"
+            loading="lazy" decoding="async"
+            onerror="this.src='https://placehold.co/600x450/0b192c/00e5ff?text=Post-Ritual+Herbal+Infusion'"
+            alt="Post-Ritual Jasmine & Ginger Infusion"
+            class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"></div>
+          <div class="tilt-glare"></div>
+          <div class="relative z-10 tilt-card-content">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-black/60 text-accent border border-white/15 mb-2">
+              Complimentary Elixir
+            </span>
+            <h3 class="font-display text-xl font-semibold text-white">Warm Herbal Tea Ritual</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1">
+              Conclude every session in unhurried stillness with freshly steeped organic jasmine and ginger infusion.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         7. CLIENT REFLECTIONS (5.0-STAR GOOGLE REVIEWS)
+         ======================================================================== -->
+    <section id="client-reflections" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-accent font-semibold block mb-2">Verified Sanctuary Guests</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-semibold tracking-wide uppercase">
+            Client Reflections
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-3 glass-panel px-4 py-2.5 rounded-2xl">
+          <span class="text-amber-400 text-base">★ ★ ★ ★ ★</span>
+          <span class="text-xs sm:text-sm font-semibold text-white">5.0 / 5.0 Google Rating</span>
+          <span class="text-xs text-muted-theme">• Manchester M4</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Testimonial 1 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amber-400 text-sm tracking-widest">★★★★★</span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-muted-theme border border-white/10">
+                Sample Review Copy
+              </span>
+            </div>
+            <p class="font-serif italic text-lg sm:text-xl text-white/95 leading-relaxed mb-6">
+              “From the moment you step inside Addington Street, the noise of central Manchester completely disappears. Helen pinpointed lower-back knots I’ve had for years—easily the most restorative 90-minute hot stone ritual I’ve experienced.”
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+            <div>
+              <strong class="text-white block">Charlotte V.</strong>
+              <span class="text-muted-theme">Northern Quarter, Manchester</span>
+            </div>
+            <span class="text-accent font-medium">90m Hot Stone Ritual</span>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amber-400 text-sm tracking-widest">★★★★★</span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-muted-theme border border-white/10">
+                Sample Review Copy
+              </span>
+            </div>
+            <p class="font-serif italic text-lg sm:text-xl text-white/95 leading-relaxed mb-6">
+              “Booked the Deep Tissue &amp; Cupping session after weeks of desk strain and marathon training. The room was spotless, warm, and deeply calming. Walked out with full shoulder mobility and zero tension headache.”
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+            <div>
+              <strong class="text-white block">Marcus T.</strong>
+              <span class="text-muted-theme">Ancoats, M4</span>
+            </div>
+            <span class="text-accent font-medium">60m Deep Tissue &amp; Cupping</span>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-amber-400 text-sm tracking-widest">★★★★★</span>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-muted-theme border border-white/10">
+                Sample Review Copy
+              </span>
+            </div>
+            <p class="font-serif italic text-lg sm:text-xl text-white/95 leading-relaxed mb-6">
+              “A genuine 5-star hidden gem in Manchester. The Thai Foot &amp; Herbal Compress Revival felt heavenly after travelling, and the WhatsApp concierge made booking a same-day evening slot effortless.”
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+            <div>
+              <strong class="text-white block">Elena R.</strong>
+              <span class="text-muted-theme">Deansgate, Manchester</span>
+            </div>
+            <span class="text-accent font-medium">45m Thai Herbal Revival</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         8. INSTANT WHATSAPP CONCIERGE BOOKING & MANCHESTER M4 LOCATION
+         ======================================================================== -->
+    <section id="booking-concierge" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column (7 Cols): Smart Concierge Booking Form -->
+        <div id="booking-form-card" class="lg:col-span-7 glass-panel-elevated rounded-3xl p-6 sm:p-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs uppercase tracking-[0.22em] text-accent font-semibold">Instant Sanctuary Reservation</span>
+            <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Direct Concierge Active
+            </span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white uppercase tracking-wide mb-2">
+            Reserve Your Private Ritual
+          </h2>
+          <p class="text-xs sm:text-sm text-muted-theme mb-8">
+            Complete your preferences below to send an instant formatted reservation directly to our WhatsApp desk (<strong class="text-white">+44 7898 662258</strong>) or copy your booking pass.
+          </p>
+
+          <form id="sanctuary-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+            
+            <!-- Client Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs uppercase tracking-wider text-muted-theme mb-2">
+                  Your Name *
+                </label>
+                <input type="text" id="client-name" required placeholder="e.g., Sophia Bennett"
+                  oninput="updateLivePreview()"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/40 border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-cyan-400 transition-all" />
+              </div>
+
+              <div>
+                <label for="booking-datetime" class="block text-xs uppercase tracking-wider text-muted-theme mb-2">
+                  Preferred Date &amp; Time *
+                </label>
+                <input type="datetime-local" id="booking-datetime" required
+                  oninput="updateLivePreview()"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400 transition-all [color-scheme:dark]" />
+              </div>
+            </div>
+
+            <!-- Selected Body Zone / Treatment -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="booking-zone" class="block text-xs uppercase tracking-wider text-muted-theme mb-2">
+                  Target Body Zone
+                </label>
+                <select id="booking-zone" onchange="updateLivePreview()"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400 transition-all">
+                  <option value="Head, Neck & Tech-Strain" class="bg-slate-900">Head, Neck &amp; Tech-Strain</option>
+                  <option value="Upper & Lower Back Knots" class="bg-slate-900">Upper &amp; Lower Back Knots</option>
+                  <option value="Full Body Exhaustion" class="bg-slate-900">Full Body Exhaustion</option>
+                  <option value="Tired Legs & Reflexology" class="bg-slate-900">Tired Legs &amp; Reflexology</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="booking-treatment" class="block text-xs uppercase tracking-wider text-muted-theme mb-2">
+                  Selected Sanctuary Ritual *
+                </label>
+                <select id="booking-treatment" onchange="updateLivePreview()"
+                  class="w-full px-4 py-3.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm focus:outline-none focus:border-cyan-400 transition-all">
+                  <option value="Express Neck, Shoulder & Scalp De-Stress (45 mins • £40)" class="bg-slate-900">
+                    Express Neck, Shoulder &amp; Scalp De-Stress (45m • £40)
+                  </option>
+                  <option value="Intensive Deep Tissue & Cupping Therapy (60 mins • £55)" class="bg-slate-900">
+                    Intensive Deep Tissue &amp; Cupping Therapy (60m • £55)
+                  </option>
+                  <option value="Signature Aromatherapy & Hot Stone Ritual (90 mins • £75)" class="bg-slate-900">
+                    Signature Aromatherapy &amp; Hot Stone Ritual (90m • £75)
+                  </option>
+                  <option value="Thai Foot & Herbal Compress Revival (45 mins • £42)" class="bg-slate-900">
+                    Thai Foot &amp; Herbal Compress Revival (45m • £42)
+                  </option>
+                  <option value="Royal Thai Meridian & Assisted Stretch (60 mins • £50)" class="bg-slate-900">
+                    Royal Thai Meridian &amp; Assisted Stretch (60m • £50)
+                  </option>
+                  <option value="The Complete Sanctuary Immersion (120 mins • £95)" class="bg-slate-900">
+                    The Complete Sanctuary Immersion (120m • £95)
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Preferred Pressure Level Selector -->
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-muted-theme mb-2">
+                Preferred Pressure Level
+              </label>
+              <input type="hidden" id="booking-pressure" value="Medium" />
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" onclick="selectFormPressure('Gentle')" id="form-pressure-Gentle"
+                  class="form-pressure-btn py-3 px-4 rounded-xl border border-white/15 bg-black/30 text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-all">
+                  🌊 Gentle
+                </button>
+                <button type="button" onclick="selectFormPressure('Medium')" id="form-pressure-Medium"
+                  class="form-pressure-btn py-3 px-4 rounded-xl border border-cyan-400/60 bg-accent-glow text-xs sm:text-sm font-medium text-white transition-all">
+                  ✨ Medium
+                </button>
+                <button type="button" onclick="selectFormPressure('Firm')" id="form-pressure-Firm"
+                  class="form-pressure-btn py-3 px-4 rounded-xl border border-white/15 bg-black/30 text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-all">
+                  🔥 Firm
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional Notes -->
+            <div>
+              <label for="booking-notes" class="block text-xs uppercase tracking-wider text-muted-theme mb-2">
+                Sanctuary Preferences (Optional)
+              </label>
+              <input type="text" id="booking-notes" placeholder="e.g., Extra focus on right shoulder blade, quiet session, lavender oil..."
+                oninput="updateLivePreview()"
+                class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-cyan-400 transition-all" />
+            </div>
+
+            <!-- Live Concierge Dispatch Preview -->
+            <div class="p-4 rounded-2xl bg-black/45 border border-white/10 text-xs space-y-1">
+              <div class="flex items-center justify-between text-muted-theme mb-1">
+                <span class="uppercase tracking-wider font-semibold text-[10px] text-accent">Live Concierge Dispatch Summary</span>
+                <span>WhatsApp: +44 7898 662258</span>
+              </div>
+              <p id="live-booking-preview" class="text-white/90 font-mono text-xs leading-relaxed break-words"></p>
+            </div>
+
+            <!-- Submit Buttons: WhatsApp + Clipboard Fallback -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit"
+                class="btn-sanctuary flex-1 py-4 px-6 rounded-2xl text-sm sm:text-base font-semibold flex items-center justify-center gap-2.5">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Reserve via WhatsApp Concierge</span>
+              </button>
+
+              <button type="button" onclick="copyBookingSummary()"
+                class="glass-panel py-4 px-5 rounded-2xl text-xs sm:text-sm font-medium text-white hover:border-white/40 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="copy" class="w-4 h-4 text-accent"></i>
+                <span>Copy Booking Details</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column (5 Cols): Sanctuary Location & Contact Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-accent-glow flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-6 h-6 text-accent"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-widest text-accent font-semibold block">Manchester Sanctuary Address</span>
+                <h3 class="font-display text-xl font-semibold text-white mt-1">Helen Massage and Spa</h3>
+                <p class="text-sm text-muted-theme mt-1 leading-relaxed">
+                  18 Addington St, Manchester M4 5GD, United Kingdom<br />
+                  <span class="text-xs text-white/60">(Moments from Northern Quarter, Ancoats &amp; Victoria Station)</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-5 border-t border-white/10">
+              <div class="w-12 h-12 rounded-2xl bg-accent-glow flex items-center justify-center shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5 text-accent"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-widest text-accent font-semibold block">Direct Mobile &amp; WhatsApp</span>
+                <a href="tel:+447898662258" class="font-display text-xl font-semibold text-white hover:text-accent transition-colors block mt-1">
+                  +44 7898 662258
+                </a>
+                <p class="text-xs text-muted-theme mt-1">
+                  Instant WhatsApp &amp; SMS inquiries welcomed daily.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-5 border-t border-white/10">
+              <div class="w-12 h-12 rounded-2xl bg-accent-glow flex items-center justify-center shrink-0">
+                <i data-lucide="clock-4" class="w-5 h-5 text-accent"></i>
+              </div>
+              <div class="w-full">
+                <span class="text-xs uppercase tracking-widest text-accent font-semibold block">Sanctuary Hours</span>
+                <div class="text-xs sm:text-sm text-white/90 mt-2 space-y-1.5">
+                  <div class="flex justify-between">
+                    <span class="text-muted-theme">Monday – Saturday</span>
+                    <span class="font-medium">10:00 AM – 9:00 PM</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-muted-theme">Sunday</span>
+                    <span class="font-medium">11:00 AM – 8:00 PM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Stylized Map Card for 18 Addington St, M4 5GD -->
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-black/50 p-4 relative">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-white flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+                  18 Addington St • M4 5GD
+                </span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Helen+Massage+and+Spa+18+Addington+St+Manchester+M4+5GD"
+                  target="_blank" rel="noopener noreferrer"
+                  class="text-xs text-accent hover:underline flex items-center gap-1">
+                  <span>Open in Google Maps</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <!-- Stylized Architectural Vector Map of Addington St / Marshall St / Oldham Rd M4 -->
+              <svg viewBox="0 0 360 150" class="w-full h-32 rounded-xl bg-[#070e1a] border border-white/10">
+                <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <line x1="0" y1="35" x2="360" y2="35" />
+                  <line x1="0" y1="115" x2="360" y2="115" />
+                  <line x1="90" y1="0" x2="90" y2="150" />
+                  <line x1="270" y1="0" x2="270" y2="150" />
+                </g>
+                <!-- Major Roads -->
+                <path d="M 10 135 L 340 20" stroke="rgba(255,255,255,0.16)" stroke-width="10" fill="none" />
+                <path d="M 110 10 L 220 145" stroke="rgba(255,255,255,0.22)" stroke-width="7" fill="none" />
+                <text x="230" y="50" fill="rgba(255,255,255,0.4)" font-size="9" font-family="sans-serif">OLDHAM RD (A62)</text>
+                <text x="65" y="95" fill="rgba(255,255,255,0.55)" font-size="9" font-family="sans-serif">ADDINGTON ST</text>
+                <!-- Sanctuary Pin -->
+                <circle cx="168" cy="80" r="18" fill="rgba(var(--accent-primary-rgb), 0.22)" />
+                <circle cx="168" cy="80" r="6" fill="var(--accent-primary)" />
+                <text x="182" y="83" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">Helen Massage &amp; Spa (M4 5GD)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       9. FOOTER
+       ========================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-black/40 backdrop-blur-md py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-theme">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display text-white font-semibold tracking-widest">HELEN MASSAGE &amp; SPA</span>
+        <span>•</span>
+        <span>18 Addington St, Manchester M4 5GD, UK</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+447898662258" class="hover:text-white transition-colors">+44 7898 662258</a>
+        <span>•</span>
+        <a href="https://wa.me/447898662258" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">WhatsApp Concierge</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       10. ANIMATED GLASSMORPHISM TOAST NOTIFICATION (NO ALERT())
+       ========================================================================== -->
+  <div id="sanctuary-toast"
+    class="fixed bottom-6 right-6 z-50 max-w-sm glass-panel-elevated rounded-2xl p-4 flex items-center gap-3.5 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-500">
+    <div class="w-10 h-10 rounded-xl bg-accent-glow flex items-center justify-center shrink-0">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-accent"></i>
+    </div>
+    <div>
+      <h4 id="toast-title" class="text-sm font-semibold text-white">Sanctuary Updated</h4>
+      <p id="toast-message" class="text-xs text-muted-theme mt-0.5">Your bespoke session details are ready.</p>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       11. COMPLETE INTERACTIVE APPLICATION LOGIC (WATER PHYSICS, WEB AUDIO, UI)
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       A. DIAGNOSTIC DATA STORE (BODY TENSION & RELIEF MAP)
+       ========================================================================== */
+    const TENSION_ZONES = {
+      head: {
+        code: 'ZONE 01 • CERVICAL & CRANIAL',
+        zoneTitle: 'Head, Neck & Tech-Strain',
+        treatmentName: 'Express Neck, Shoulder & Scalp De-Stress',
+        bookingValue: 'Express Neck, Shoulder & Scalp De-Stress (45 mins • £40)',
+        duration: '45 mins',
+        price: '£40',
+        tag: 'Targeted Acupressure & Cranial De-Stress',
+        recommendedPressure: 'Medium',
+        pressureBadge: 'Recommended: Medium to Firm',
+        description: 'Designed for professionals experiencing posture fatigue, tension headaches, and cervical stiffness. Releases suboccipital trigger points, levator scapulae knots, and cranial fascia with warm organic rosemary and peppermint oil.',
+        highlights: [
+          { icon: 'brain', label: 'Suboccipital Release', detail: 'Melts screen-induced ocular & temple tension' },
+          { icon: 'user-check', label: 'Trapezius Unknotting', detail: 'Restores cervical rotation & shoulder drop' },
+          { icon: 'droplets', label: 'Botanical Scalp Elixir', detail: 'Warm rosemary & lavender acupressure' }
+        ],
+        chimeFreq: 528
+      },
+      back: {
+        code: 'ZONE 02 • THORACIC & LUMBAR',
+        zoneTitle: 'Upper & Lower Back Knots',
+        treatmentName: 'Intensive Deep Tissue & Cupping Therapy',
+        bookingValue: 'Intensive Deep Tissue & Cupping Therapy (60 mins • £55)',
+        duration: '60 mins',
+        price: '£55',
+        tag: 'Structural Myofascial & Vacuum Cupping',
+        recommendedPressure: 'Firm',
+        pressureBadge: 'Recommended: Firm / Deep',
+        description: 'Targets stubborn paraspinal adhesions, rhomboid knots, and lower-back compression. Combines slow forearm myofascial release with negative-pressure artisan cupping to draw oxygenated blood into tight muscle fibers.',
+        highlights: [
+          { icon: 'flame', label: 'Myofascial Cupping', detail: 'Decompresses tight lumbar & scapular fascia' },
+          { icon: 'activity', label: 'Trigger Point Therapy', detail: 'Breaks down chronic postural adhesions' },
+          { icon: 'shield', label: 'Spinal Mobility', detail: 'Restores fluid thoracic & lower back extension' }
+        ],
+        chimeFreq: 432
+      },
+      fullbody: {
+        code: 'ZONE 03 • SYSTEMIC NERVOUS RESET',
+        zoneTitle: 'Full Body Exhaustion',
+        treatmentName: 'Signature Aromatherapy & Hot Stone Ritual',
+        bookingValue: 'Signature Aromatherapy & Hot Stone Ritual (90 mins • £75)',
+        duration: '90 mins',
+        price: '£75',
+        tag: '52°C Volcanic Basalt & Organic Essential Oils',
+        recommendedPressure: 'Medium',
+        pressureBadge: 'Recommended: Gentle to Medium',
+        description: 'Our flagship 90-minute sanctuary immersion for burnout, insomnia, and full-body fatigue. Smooth heated basalt river stones glide along your meridian pathways with bespoke organic lavender and ylang-ylang oils.',
+        highlights: [
+          { icon: 'sparkles', label: '52°C Basalt Stones', detail: 'Deep thermal warmth penetrates muscle layers' },
+          { icon: 'heart-pulse', label: 'Cortisol Reset', detail: 'Shifts nervous system into parasympathetic rest' },
+          { icon: 'flower-2', label: 'Bespoke Aromatherapy', detail: 'Tailored organic botanical oil infusion' }
+        ],
+        chimeFreq: 639
+      },
+      legs: {
+        code: 'ZONE 04 • PLANTAR & LOWER LIMB',
+        zoneTitle: 'Tired Legs & Reflexology',
+        treatmentName: 'Thai Foot & Herbal Compress Revival',
+        bookingValue: 'Thai Foot & Herbal Compress Revival (45 mins • £42)',
+        duration: '45 mins',
+        price: '£42',
+        tag: 'Plantar Reflexology & Steamed Herbal Poultice',
+        recommendedPressure: 'Medium',
+        pressureBadge: 'Recommended: Medium',
+        description: 'Revitalizes heavy, swollen calves, runners’ fatigue, and aching arches. Uses steamed Thai herbal compresses packed with lemongrass, turmeric, and kaffir lime alongside precise wooden-stylus plantar reflexology.',
+        highlights: [
+          { icon: 'footprints', label: 'Plantar Reflex Zones', detail: 'Stimulates 7,000+ nerve endings in the feet' },
+          { icon: 'leaf', label: 'Steamed Thai Herbs', detail: 'Warm lemongrass & ginger poultice therapy' },
+          { icon: 'waves', label: 'Lymphatic Drainage', detail: 'Reduces lower-limb heaviness & fluid retention' }
+        ],
+        chimeFreq: 587
+      }
+    };
+
+    let currentZoneKey = 'head';
+    let currentDiagnosticPressure = 'Medium';
+
+    /* ==========================================================================
+       B. PROCEDURAL WEB AUDIO API ZEN SOUNDSCAPE (TIBETAN SINGING BOWL)
+       ========================================================================== */
+    let audioCtx = null;
+    let soundEnabled = false;
+    let ambientDroneGain = null;
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSingingBowlChime(baseFreq = 528, duration = 2.8) {
+      if (!soundEnabled) return;
+      initAudioEngine();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      // Harmonic ratios characteristic of a warm Tibetan singing bowl
+      const harmonics = [
+        { ratio: 1.0, gain: 0.14, decay: duration },
+        { ratio: 2.0, gain: 0.05, decay: duration * 0.75 },
+        { ratio: 2.756, gain: 0.03, decay: duration * 0.55 }
+      ];
+
+      harmonics.forEach((h) => {
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq * h.ratio, now);
+        // Subtle meditative vibrato detune
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * h.ratio * 0.998, now + h.decay);
+
+        gainNode.gain.setValueAtTime(0.0001, now);
+        gainNode.gain.linearRampToValueAtTime(h.gain, now + 0.04);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, now + h.decay);
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + h.decay + 0.05);
+      });
+    }
+
+    function toggleZenSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      const labelDesktop = document.getElementById('sound-status-label');
+      const labelMobile = document.getElementById('sound-status-label-mobile');
+      const waveIndicator = document.getElementById('sound-wave-indicator');
+
+      if (soundEnabled) {
+        initAudioEngine();
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('border-cyan-400/50', 'bg-accent-glow');
+        labelDesktop.textContent = '🔊 Sensory Sound: ON';
+        labelMobile.textContent = 'Sound: ON';
+        waveIndicator.classList.add('sound-active');
+        playSingingBowlChime(528, 3.2);
+        showToast('Sensory Soundscape Active', 'Harmonic Tibetan singing-bowl chimes enabled.');
+      } else {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('border-cyan-400/50', 'bg-accent-glow');
+        labelDesktop.textContent = '🔊 Sensory Sound: OFF';
+        labelMobile.textContent = 'Sound: OFF';
+        waveIndicator.classList.remove('sound-active');
+      }
+    }
+
+    /* ==========================================================================
+       C. LIVE ATMOSPHERE & AURA SWITCHER
+       ========================================================================== */
+    const THEME_PALETTES = {
+      bioluminescent: {
+        name: 'Bioluminescent Night',
+        primaryRgb: '0, 229, 255',
+        secondaryRgb: '138, 100, 255',
+        lotusColors: ['#00E5FF', '#8A64FF', '#73FBD3'],
+        pebbleColor: 'rgba(18, 36, 62, 0.55)',
+        chime: 528
+      },
+      amber: {
+        name: 'Candlelit Amber',
+        primaryRgb: '255, 183, 77',
+        secondaryRgb: '234, 88, 12',
+        lotusColors: ['#FFB74D', '#FB923C', '#FDE68A'],
+        pebbleColor: 'rgba(48, 26, 16, 0.55)',
+        chime: 432
+      },
+      emerald: {
+        name: 'Emerald Zen',
+        primaryRgb: '52, 211, 153',
+        secondaryRgb: '243, 229, 171',
+        lotusColors: ['#34D399', '#F3E5AB', '#6EE7B7'],
+        pebbleColor: 'rgba(14, 42, 32, 0.55)',
+        chime: 639
+      }
+    };
+
+    let currentTheme = 'bioluminescent';
+
+    function setAtmosphere(themeKey) {
+      if (!THEME_PALETTES[themeKey]) return;
+      currentTheme = themeKey;
+      document.body.setAttribute('data-theme', themeKey);
+      buildLotusSprites();
+
+      // Update active state on navbar switcher buttons
+      ['bioluminescent', 'amber', 'emerald'].forEach((key) => {
+        const btn = document.getElementById(`theme-btn-${key}`);
+        if (!btn) return;
+        if (key === themeKey) {
+          btn.className = 'aura-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white/15 text-white shadow-sm border border-white/30';
+        } else {
+          btn.className = 'aura-btn flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-white/70 hover:text-white transition-all border border-transparent';
+        }
+      });
+
+      // Spawn a celebratory water ripple in the center of the screen
+      spawnWaterRipple(window.innerWidth * 0.5, window.innerHeight * 0.35, 1.2);
+      playSingingBowlChime(THEME_PALETTES[themeKey].chime, 2.6);
+    }
+
+    /* ==========================================================================
+       D. ULTRA-FAST HARDWARE-ACCELERATED WATER & LOTUS CANVAS (MOBILE + DESKTOP)
+       ========================================================================== */
+    const canvas = document.getElementById('zen-water-canvas');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+    let isMobileViewport = cw < 768;
+    let isTabActive = true;
+    let animationFrameId = null;
+
+    const ripples = [];
+    const lotusEmbers = [];
+    const zenPebbles = [];
+    let lotusSprites = [];
+
+    // Pre-render glowing lotus embers into tiny offscreen canvases to avoid slow ctx.shadowBlur every frame
+    function buildLotusSprites() {
+      const palette = THEME_PALETTES[currentTheme];
+      lotusSprites = palette.lotusColors.map((color) => {
+        const size = 28;
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = size;
+        offCanvas.height = size;
+        const offCtx = offCanvas.getContext('2d');
+        const half = size / 2;
+
+        // Soft outer bioluminescent halo via radial gradient (zero runtime GPU cost)
+        const grad = offCtx.createRadialGradient(half, half, 1, half, half, half);
+        grad.addColorStop(0, color);
+        grad.addColorStop(0.35, color + '88');
+        grad.addColorStop(1, 'transparent');
+
+        offCtx.fillStyle = grad;
+        offCtx.beginPath();
+        offCtx.arc(half, half, half, 0, Math.PI * 2);
+        offCtx.fill();
+
+        // Bright inner lotus core
+        offCtx.fillStyle = '#ffffff';
+        offCtx.beginPath();
+        offCtx.arc(half, half, 2.2, 0, Math.PI * 2);
+        offCtx.fill();
+
+        return offCanvas;
+      });
+    }
+
+    function resizeWaterCanvas() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      isMobileViewport = cw < 768;
+      // Use 1.0 DPR on mobile & 1.25 max on desktop for silky 60fps performance
+      const dpr = isMobileViewport ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initWaterSanctuaryEntities() {
+      lotusEmbers.length = 0;
+      zenPebbles.length = 0;
+
+      const emberCount = isMobileViewport ? 14 : 28;
+      const pebbleCount = isMobileViewport ? 5 : 9;
+
+      // Submerged smooth Zen pebbles
+      for (let i = 0; i < pebbleCount; i++) {
+        zenPebbles.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          rx: 18 + Math.random() * 28,
+          ry: 12 + Math.random() * 18,
+          angle: Math.random() * Math.PI,
+          driftSpeed: 0.04 + Math.random() * 0.06
+        });
+      }
+
+      // Floating glowing lotus embers
+      for (let i = 0; i < emberCount; i++) {
+        lotusEmbers.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3 - 0.1,
+          scale: 0.65 + Math.random() * 0.65,
+          colorIndex: i % 3,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+      buildLotusSprites();
+    }
+
+    function spawnWaterRipple(x, y, intensity = 1.0) {
+      const maxRipples = isMobileViewport ? 6 : 12;
+      if (ripples.length >= maxRipples) ripples.shift();
+
+      ripples.push({
+        x,
+        y,
+        radius: 5,
+        maxRadius: (isMobileViewport ? 75 : 115) * intensity,
+        alpha: 0.52 * Math.min(intensity, 1.2),
+        speed: (isMobileViewport ? 1.9 : 2.1) * Math.sqrt(intensity),
+        lineWidth: 1.8 * intensity
+      });
+
+      // Gently push nearby floating lotus embers radially outward using fast squared distance
+      const pushRadius = (isMobileViewport ? 95 : 135) * intensity;
+      const pushRadiusSq = pushRadius * pushRadius;
+
+      for (let i = 0; i < lotusEmbers.length; i++) {
+        const ember = lotusEmbers[i];
+        const dx = ember.x - x;
+        const dy = ember.y - y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq > 4 && distSq < pushRadiusSq) {
+          const dist = Math.sqrt(distSq);
+          const force = (1 - dist / pushRadius) * 1.1 * intensity;
+          ember.vx += (dx / dist) * force;
+          ember.vy += (dy / dist) * force;
+        }
+      }
+    }
+
+    let lastRippleTime = 0;
+    window.addEventListener('pointermove', (e) => {
+      // Skip pointermove ripples on touch scroll to keep mobile scrolling 100% smooth
+      if (e.pointerType === 'touch') return;
+      const now = performance.now();
+      if (now - lastRippleTime > 75) {
+        spawnWaterRipple(e.clientX, e.clientY, 0.8);
+        lastRippleTime = now;
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      const now = performance.now();
+      if (now - lastRippleTime > 60) {
+        spawnWaterRipple(e.clientX, e.clientY, isMobileViewport ? 0.95 : 1.15);
+        lastRippleTime = now;
+      }
+    }, { passive: true });
+
+    function renderWaterSanctuary(timestamp) {
+      if (!isTabActive) return;
+
+      const palette = THEME_PALETTES[currentTheme];
+      ctx.clearRect(0, 0, cw, ch);
+
+      // 1. Draw subtle submerged Zen pebbles
+      ctx.fillStyle = palette.pebbleColor;
+      for (let i = 0; i < zenPebbles.length; i++) {
+        const p = zenPebbles[i];
+        p.y -= p.driftSpeed;
+        if (p.y < -50) p.y = ch + 50;
+
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.rx, p.ry, p.angle, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Draw expanding concentric glowing water ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        r.radius += r.speed;
+        const progress = r.radius / r.maxRadius;
+        const currentAlpha = r.alpha * (1 - progress);
+
+        if (progress >= 1 || currentAlpha <= 0.015) {
+          ripples.splice(i, 1);
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${palette.primaryRgb}, ${currentAlpha.toFixed(2)})`;
+        ctx.lineWidth = r.lineWidth * (1 - progress * 0.55);
+        ctx.stroke();
+
+        if (!isMobileViewport && r.radius > 24) {
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius * 0.68, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${palette.secondaryRgb}, ${(currentAlpha * 0.5).toFixed(2)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // 3. Draw floating lotus embers using pre-rendered sprites (Zero shadowBlur lag)
+      for (let i = 0; i < lotusEmbers.length; i++) {
+        const e = lotusEmbers[i];
+        e.x += e.vx;
+        e.y += e.vy;
+
+        e.vx *= 0.985;
+        e.vy *= 0.985;
+
+        if (Math.abs(e.vx) < 0.1) e.vx += Math.sin(timestamp * 0.0005 + e.phase) * 0.003;
+        if (Math.abs(e.vy) < 0.12) e.vy -= 0.0025;
+
+        if (e.x < -20) e.x = cw + 20;
+        else if (e.x > cw + 20) e.x = -20;
+        if (e.y < -20) e.y = ch + 20;
+        else if (e.y > ch + 20) e.y = -20;
+
+        const sprite = lotusSprites[e.colorIndex];
+        if (sprite) {
+          const drawSize = 24 * e.scale;
+          const halfSize = drawSize * 0.5;
+          ctx.globalAlpha = 0.65 + 0.35 * Math.sin(timestamp * 0.002 + e.phase);
+          ctx.drawImage(sprite, e.x - halfSize, e.y - halfSize, drawSize, drawSize);
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Occasional tranquil raindrop ripple when idle
+      if (Math.random() < (isMobileViewport ? 0.008 : 0.014)) {
+        spawnWaterRipple(Math.random() * cw, Math.random() * ch, 0.5);
+      }
+
+      animationFrameId = requestAnimationFrame(renderWaterSanctuary);
+    }
+
+    // Pause canvas animation when tab is inactive for 60fps efficiency
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        isTabActive = false;
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      } else if (!isTabActive) {
+        isTabActive = true;
+        animationFrameId = requestAnimationFrame(renderWaterSanctuary);
+      }
+    });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const prevMobile = isMobileViewport;
+        resizeWaterCanvas();
+        if (prevMobile !== isMobileViewport) {
+          initWaterSanctuaryEntities();
+        }
+      }, 150);
+    }, { passive: true });
+
+    /* ==========================================================================
+       E. HERO "HOLD TO BREATHE (4s)" SOMATIC MICRO-INTERACTION
+       ========================================================================== */
+    let breatheInterval = null;
+    let breatheProgress = 0; // 0 to 100 over 4000ms
+
+    function setupBreatheInteraction() {
+      const btn = document.getElementById('breathe-btn');
+      const ring = document.getElementById('breathe-ring');
+      const title = document.getElementById('breathe-title');
+      const subtitle = document.getElementById('breathe-subtitle');
+      const circumference = 113.1;
+
+      function startHolding(e) {
+        if (e.type === 'touchstart') e.preventDefault();
+        clearInterval(breatheInterval);
+        playSingingBowlChime(432, 4.0);
+
+        const rect = btn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        title.textContent = 'Inhale Deeply Into Stillness...';
+        subtitle.textContent = 'Keep holding as the water ripples outward';
+
+        breatheInterval = setInterval(() => {
+          breatheProgress += 2.5; // 40 ticks * 100ms = 4000ms
+          const offset = circumference - (Math.min(breatheProgress, 100) / 100) * circumference;
+          ring.style.strokeDashoffset = offset;
+
+          if (breatheProgress % 15 === 0) {
+            spawnWaterRipple(centerX, centerY, 1.35);
+          }
+
+          if (breatheProgress >= 100) {
+            clearInterval(breatheInterval);
+            playSingingBowlChime(639, 3.5);
+            spawnWaterRipple(centerX, centerY, 2.0);
+            title.textContent = '✨ Stillness Achieved';
+            subtitle.textContent = 'Exhale slowly — scrolling to your Body Tension Map';
+            showToast('Nervous System Centered', 'Welcome to Helen Massage & Spa Sanctuary.');
+            setTimeout(() => {
+              document.getElementById('tension-map').scrollIntoView({ behavior: 'smooth' });
+              resetBreatheUI();
+            }, 1100);
+          }
+        }, 100);
+      }
+
+      function stopHolding() {
+        clearInterval(breatheInterval);
+        if (breatheProgress < 100) {
+          resetBreatheUI();
+        }
+      }
+
+      function resetBreatheUI() {
+        breatheProgress = 0;
+        ring.style.strokeDashoffset = circumference;
+        title.textContent = 'Hold to Breathe (4s)';
+        subtitle.textContent = 'Press & hold to ripple the water & release tension';
+      }
+
+      btn.addEventListener('mousedown', startHolding);
+      btn.addEventListener('touchstart', startHolding, { passive: false });
+      window.addEventListener('mouseup', stopHolding);
+      window.addEventListener('touchend', stopHolding);
+      btn.addEventListener('mouseleave', stopHolding);
+    }
+
+    /* ==========================================================================
+       F. SHOWSTOPPER: INTERACTIVE BODY TENSION & RELIEF MAP CONTROLLER
+       ========================================================================== */
+    function selectTensionZone(zoneKey) {
+      const data = TENSION_ZONES[zoneKey];
+      if (!data) return;
+      currentZoneKey = zoneKey;
+
+      // 1. Update SVG anatomical zones active state
+      ['head', 'back', 'fullbody', 'legs'].forEach((key) => {
+        const svgGroup = document.getElementById(`svg-zone-${key}`);
+        const pillBtn = document.getElementById(`pill-zone-${key}`);
+        if (svgGroup) {
+          svgGroup.classList.toggle('active', key === zoneKey);
+        }
+        if (pillBtn) {
+          if (key === zoneKey) {
+            pillBtn.className = 'zone-pill text-left p-3 rounded-xl border transition-all bg-accent-glow border-cyan-400/50';
+          } else {
+            pillBtn.className = 'zone-pill text-left p-3 rounded-xl border border-white/10 bg-black/25 hover:border-white/30 transition-all';
+          }
+        }
+      });
+
+      // 2. Update Prescription Card Content
+      document.getElementById('active-zone-code').textContent = data.code;
+      document.getElementById('diag-zone-title').textContent = `Targeting: ${data.zoneTitle}`;
+      document.getElementById('diag-duration').textContent = data.duration;
+      document.getElementById('diag-price').textContent = data.price;
+      document.getElementById('diag-tag').textContent = data.tag;
+      document.getElementById('diag-treatment-name').textContent = data.treatmentName;
+      document.getElementById('diag-description').textContent = data.description;
+      document.getElementById('diag-pressure-badge').textContent = data.pressureBadge;
+
+      // Render anatomical highlights
+      const highlightsContainer = document.getElementById('diag-highlights');
+      highlightsContainer.innerHTML = data.highlights.map((item) => `
+        <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10">
+          <div class="flex items-center gap-2 text-accent text-xs font-semibold mb-1">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            <span>${item.label}</span>
+          </div>
+          <p class="text-xs text-muted-theme leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+
+      // Update default recommended pressure pill
+      setDiagnosticPressure(data.recommendedPressure, true);
+
+      // Play harmonic chime & ripple
+      playSingingBowlChime(data.chimeFreq, 2.4);
+    }
+
+    function setDiagnosticPressure(level, silent = false) {
+      currentDiagnosticPressure = level;
+      ['Gentle', 'Medium', 'Firm'].forEach((p) => {
+        const btn = document.getElementById(`pressure-btn-${p}`);
+        if (!btn) return;
+        if (p === level) {
+          btn.className = 'pressure-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-cyan-400/50 bg-accent-glow text-white transition-all flex flex-col items-center gap-1';
+        } else {
+          btn.className = 'pressure-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-white/5 text-white/70 hover:text-white transition-all flex flex-col items-center gap-1';
+        }
+      });
+      if (!silent) playSingingBowlChime(587, 1.8);
+    }
+
+    function bookCurrentDiagnostic() {
+      const data = TENSION_ZONES[currentZoneKey];
+      prefillBooking(data.bookingValue, data.zoneTitle, currentDiagnosticPressure);
+    }
+
+    /* ==========================================================================
+       G. AUTO-FILL & SMART WHATSAPP CONCIERGE CONTROLLER
+       ========================================================================== */
+    function prefillBooking(treatmentValue, zoneValue, pressureLevel) {
+      const treatmentSelect = document.getElementById('booking-treatment');
+      const zoneSelect = document.getElementById('booking-zone');
+      const formCard = document.getElementById('booking-form-card');
+
+      if (treatmentSelect) treatmentSelect.value = treatmentValue;
+      if (zoneSelect) zoneSelect.value = zoneValue;
+      if (pressureLevel) selectFormPressure(pressureLevel, true);
+
+      updateLivePreview();
+      playSingingBowlChime(639, 2.8);
+
+      document.getElementById('booking-concierge').scrollIntoView({ behavior: 'smooth' });
+
+      // Visual pulse highlight on the booking card
+      formCard.classList.remove('flash-highlight');
+      void formCard.offsetWidth;
+      formCard.classList.add('flash-highlight');
+
+      showToast('Ritual Auto-Filled', `${treatmentValue.split('(')[0].trim()} configured in your concierge pass.`);
+    }
+
+    function selectFormPressure(level, silent = false) {
+      document.getElementById('booking-pressure').value = level;
+      ['Gentle', 'Medium', 'Firm'].forEach((p) => {
+        const btn = document.getElementById(`form-pressure-${p}`);
+        if (!btn) return;
+        const emoji = p === 'Gentle' ? '🌊' : p === 'Medium' ? '✨' : '🔥';
+        if (p === level) {
+          btn.className = 'form-pressure-btn py-3 px-4 rounded-xl border border-cyan-400/60 bg-accent-glow text-xs sm:text-sm font-medium text-white transition-all';
+        } else {
+          btn.className = 'form-pressure-btn py-3 px-4 rounded-xl border border-white/15 bg-black/30 text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-all';
+        }
+        btn.textContent = `${emoji} ${p}`;
+      });
+      updateLivePreview();
+      if (!silent) playSingingBowlChime(528, 1.6);
+    }
+
+    function formatBookingSummaryText() {
+      const name = document.getElementById('client-name').value.trim() || 'Sanctuary Guest';
+      const zone = document.getElementById('booking-zone').value;
+      const treatment = document.getElementById('booking-treatment').value;
+      const pressure = document.getElementById('booking-pressure').value;
+      const rawDate = document.getElementById('booking-datetime').value;
+      const notes = document.getElementById('booking-notes').value.trim();
+
+      let formattedDate = 'Flexible / Next Available Slot';
+      if (rawDate) {
+        const d = new Date(rawDate);
+        if (!isNaN(d.getTime())) {
+          formattedDate = d.toLocaleString('en-GB', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        }
+      }
+
+      let summary = `Hello Helen Massage & Spa (18 Addington St, M4 5GD), I would like to reserve a session:\n` +
+        `• Guest: ${name}\n` +
+        `• Ritual: ${treatment}\n` +
+        `• Focus Zone: ${zone}\n` +
+        `• Pressure: ${pressure}\n` +
+        `• Preferred Time: ${formattedDate}`;
+
+      if (notes) {
+        summary += `\n• Notes: ${notes}`;
+      }
+      return summary;
+    }
+
+    function updateLivePreview() {
+      const previewEl = document.getElementById('live-booking-preview');
+      if (previewEl) {
+        previewEl.textContent = formatBookingSummaryText();
+      }
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      playSingingBowlChime(639, 3.0);
+      const summary = formatBookingSummaryText();
+      const waUrl = `https://wa.me/447898662258?text=${encodeURIComponent(summary)}`;
+      showToast('Opening WhatsApp Concierge', 'Redirecting your formatted reservation to +44 7898 662258.');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyBookingSummary() {
+      const summary = formatBookingSummaryText();
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = summary;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.left = '-9999px';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        playSingingBowlChime(528, 2.5);
+        showToast('Booking Details Copied', 'Summary copied to clipboard — ready to paste in WhatsApp or SMS.');
+      } catch (err) {
+        showToast('Copy Ready', 'Please select the live summary text above.');
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    /* ==========================================================================
+       H. 3D PERSPECTIVE TILT CARDS & TOAST HELPER
+       ========================================================================== */
+    function initTiltCards() {
+      // Only attach 3D hover tilt on devices with a fine mouse pointer (prevents mobile touch scroll lag)
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach((card) => {
+        let ticking = false;
+        card.addEventListener('pointermove', (e) => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg)`;
+            card.style.setProperty('--glare-x', `${((x / rect.width) * 100).toFixed(0)}%`);
+            card.style.setProperty('--glare-y', `${((y / rect.height) * 100).toFixed(0)}%`);
+            ticking = false;
+          });
+        }, { passive: true });
+
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    let toastTimeout = null;
+    function showToast(title, message) {
+      const toast = document.getElementById('sanctuary-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+
+      toast.classList.remove('translate-y-28', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-28', 'opacity-0');
+      }, 4200);
+    }
+
+    /* ==========================================================================
+       I. INITIALIZATION ON WINDOW LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Default datetime-local input to tomorrow at 17:00
+      const dtInput = document.getElementById('booking-datetime');
+      if (dtInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        tomorrow.setHours(17, 0, 0, 0);
+        const pad = (n) => String(n).padStart(2, '0');
+        dtInput.value = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T17:00`;
+      }
+
+      // Initialize interactive modules
+      resizeWaterCanvas();
+      initWaterSanctuaryEntities();
+      requestAnimationFrame(renderWaterSanctuary);
+
+      setupBreatheInteraction();
+      selectTensionZone('head');
+      initTiltCards();
+      updateLivePreview();
+
+      // Attach subtle singing-bowl chimes to links with data-chime
+      document.querySelectorAll('[data-chime]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const freq = parseFloat(el.getAttribute('data-chime')) || 528;
+          playSingingBowlChime(freq, 2.4);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
